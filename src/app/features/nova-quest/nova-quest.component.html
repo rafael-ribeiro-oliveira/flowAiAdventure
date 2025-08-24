@@ -1,0 +1,180 @@
+<div class="nova-quest-container">
+  <div class="quest-form-card">
+    <!-- Header -->
+    <div class="quest-form-header">
+      <h2>🚀 Nova Quest</h2>
+      <p>Crie uma nova missão para sua aventura</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div *ngIf="successMessage" class="success-message">
+      ✅ {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="error-message">
+      ❌ {{ errorMessage }}
+    </div>
+
+    <!-- Form Body -->
+    <div class="quest-form-body">
+      <form [formGroup]="questForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Título e Categoria -->
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questTitle">Título da Quest</label>
+              <input type="text" id="questTitle" class="form-control" formControlName="title" placeholder="Ex: Derrotar o Dragão do Vale Sombrio">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questCategory">Categoria</label>
+              <select id="questCategory" class="form-control" formControlName="category">
+                <option value="">Selecione uma categoria</option>
+                <option value="combat">⚔️ Combate</option>
+                <option value="exploration">🗺️ Exploração</option>
+                <option value="collection">📦 Coleta</option>
+                <option value="social">👥 Social</option>
+                <option value="puzzle">🧩 Quebra-cabeça</option>
+                <option value="crafting">🔨 Criação</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipo da Quest -->
+        <div class="form-group">
+          <label>Tipo da Quest</label>
+          <div class="quest-type-selector">
+            <div *ngFor="let type of questTypes" class="quest-type-option">
+              <input type="radio" [id]="type.id" name="questType" [value]="type.value" class="quest-type-radio" formControlName="type">
+              <label [for]="type.id" class="quest-type-label">
+                <div class="quest-type-icon">{{ type.icon }}</div>
+                <div class="quest-type-name">{{ type.name }}</div>
+                <div class="quest-type-desc">{{ type.description }}</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Descrição da Quest -->
+        <div class="form-group">
+          <label for="questDescription">Descrição da Quest</label>
+          <textarea id="questDescription" class="form-control" formControlName="description" placeholder="Descreva os objetivos e detalhes importantes..." maxlength="500"></textarea>
+        </div>
+
+        <!-- Objetivos e Recompensas -->
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questObjectives">Objetivos</label>
+              <textarea id="questObjectives" class="form-control" formControlName="objectives" placeholder="• Objetivo 1&#10;• Objetivo 2" rows="4"></textarea>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questRewards">Recompensas</label>
+              <textarea id="questRewards" class="form-control" formControlName="rewards" placeholder="• 100 XP&#10;• Item Especial" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dificuldade e Tempo Estimado -->
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questDifficulty">Dificuldade</label>
+              <select id="questDifficulty" class="form-control" formControlName="difficulty">
+                <option value="">Selecione a dificuldade</option>
+                <option value="easy">🟢 Fácil</option>
+                <option value="medium">🟡 Médio</option>
+                <option value="hard">🔴 Difícil</option>
+                <option value="expert">⚫ Expert</option>
+                <option value="legendary">🏆 Lendário</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label for="estimatedTime">Tempo Estimado (minutos)</label>
+              <input type="number" id="estimatedTime" class="form-control" formControlName="estimatedTime" min="1" max="600">
+            </div>
+          </div>
+        </div>
+
+        <!-- Localização e Pré-requisitos -->
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label for="questLocation">Localização</label>
+              <input type="text" id="questLocation" class="form-control" formControlName="location" placeholder="Ex: Vila da Floresta">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label for="prerequisites">Pré-requisitos</label>
+              <input type="text" id="prerequisites" class="form-control" formControlName="prerequisites" placeholder="Ex: Level 10, Quest 'Início' completa">
+            </div>
+          </div>
+        </div>
+
+        <!-- Prioridade -->
+        <div class="form-group">
+          <label>Prioridade</label>
+          <div class="priority-selector">
+            <div class="priority-option" *ngFor="let p of priorities">
+              <input type="radio" [id]="p.id" name="priority" [value]="p.value" class="priority-radio" formControlName="priority">
+              <label [for]="p.id" class="priority-label">{{ p.label }}</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- NPC e Tags -->
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label for="npcGiver">NPC que dá a Quest</label>
+              <input type="text" id="npcGiver" class="form-control" formControlName="npcGiver" placeholder="Ex: Mago Eldrin">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label for="tags">Tags</label>
+              <input type="text" id="tags" class="form-control" formControlName="tags" placeholder="Ex: combate, magia">
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="onCancel()">Cancelar</button>
+          <button type="submit" class="btn-create-quest" [disabled]="questForm.invalid || isSubmitting">
+            {{ isSubmitting ? 'Criando...' : 'Criar Quest' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview da Quest (opcional) -->
+  <div class="quest-preview-card" *ngIf="showPreview && questForm.valid">
+    <div class="quest-preview-header">
+      <h3>🔍 Preview da Quest</h3>
+    </div>
+    <div class="quest-preview-body">
+      <div class="quest-preview-title">{{ questForm.get('title')?.value || 'Título da Quest' }}</div>
+      <div class="quest-preview-type">{{ getQuestTypeLabel() }}</div>
+      <div class="quest-preview-description">{{ questForm.get('description')?.value || 'Descrição da quest...' }}</div>
+      <div class="quest-preview-details">
+        <span class="quest-preview-difficulty">{{ getDifficultyLabel() }}</span>
+        <span class="quest-preview-time" *ngIf="questForm.get('estimatedTime')?.value">
+          ⏱️ {{ questForm.get('estimatedTime')?.value }}min
+        </span>
+        <span class="quest-preview-location" *ngIf="questForm.get('location')?.value">
+          📍 {{ questForm.get('location')?.value }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

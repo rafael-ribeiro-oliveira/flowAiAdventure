@@ -1,0 +1,28 @@
+<div class="container">
+  <!-- Header Global -->
+  <div class="app-header">
+    <h1 class="app-title">FLOWAI ADVENTURE</h1>
+    <p class="app-subtitle">Sistema de Gerenciamento de Quests</p>
+  </div>
+
+  <!-- Menu de Navegação -->
+  <nav class="nav-menu">
+    <ul>
+      <li>
+        <a routerLink="/quest-board" routerLinkActive="active">
+          🏛️ Quest Board
+        </a>
+      </li>
+      <li>
+        <a routerLink="/nova-quest" routerLinkActive="active">
+          ➕ Nova Quest
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Conteúdo das Rotas -->
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

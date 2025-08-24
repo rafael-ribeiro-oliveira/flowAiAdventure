@@ -1,0 +1,47 @@
+<div class="onboarding-container">
+  <div class="onboarding-content">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+      <span class="progress-text">{{ currentStep + 1 }} de {{ steps.length }}</span>
+    </div>
+
+    <!-- Skip Button -->
+    <button class="skip-btn" (click)="skipOnboarding()">Pular</button>
+
+    <!-- Step Content -->
+    <div class="step-content">
+      <div class="step-icon">{{ currentStepData.icon }}</div>
+      <h2 class="step-title">{{ currentStepData.title }}</h2>
+      <p class="step-description">{{ currentStepData.description }}</p>
+    </div>
+
+    <!-- Step Indicators -->
+    <div class="step-indicators">
+      <span 
+        *ngFor="let step of steps; let i = index"
+        class="indicator"
+        [class.active]="i === currentStep"
+        [class.completed]="i < currentStep">
+      </span>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation-buttons">
+      <button 
+        class="nav-btn secondary"
+        [disabled]="currentStep === 0"
+        (click)="previousStep()">
+        Anterior
+      </button>
+      
+      <button 
+        class="nav-btn primary"
+        (click)="nextStep()">
+        {{ isLastStep ? 'Começar' : 'Próximo' }}
+      </button>
+    </div>
+  </div>
+</div>

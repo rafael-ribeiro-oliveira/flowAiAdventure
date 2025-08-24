@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/app.component.css"],
+  "sourcesContent": ["/* src/app/app.component.css */\r\n.app-container {\r\n  width: 100vw;\r\n  height: 100vh;\r\n  position: relative;\r\n  overflow-x: hidden;\r\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\r\n  background: #0f172a;\r\n}\r\n\r\n/* Ensure smooth transitions between screens */\r\n.app-container > * {\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  width: 100%;\r\n  height: 100%;\r\n}\r\n\r\n/* Global focus styles for accessibility */\r\n*:focus {\r\n  outline: 2px solid #f59e0b;\r\n  outline-offset: 2px;\r\n}\r\n\r\n/* Scroll behavior */\r\nhtml {\r\n  scroll-behavior: smooth;\r\n}\r\n\r\n/* Prevent horizontal overflow */\r\nbody {\r\n  overflow-x: hidden;\r\n  margin: 0;\r\n  padding: 0;\r\n}\r\n\r\n/* Loading state (optional) */\r\n.loading {\r\n  opacity: 0.6;\r\n  pointer-events: none;\r\n}"],
+  "mappings": ";AACA,CAAC;AACC,SAAO;AACP,UAAQ;AACR,YAAU;AACV,cAAY;AACZ;AAAA,IAAa,OAAO;AAAA,IAAE,aAAa;AAAA,IAAE,kBAAkB;AAAA,IAAE,UAAU;AAAA,IAAE,MAAM;AAAA,IAAE;AAC7E,cAAY;AACd;AAGA,CAVC,cAUc,EAAE;AACf,YAAU;AACV,OAAK;AACL,QAAM;AACN,SAAO;AACP,UAAQ;AACV;AAGA,CAAC;AACC,WAAS,IAAI,MAAM;AACnB,kBAAgB;AAClB;AAGA;AACE,mBAAiB;AACnB;AAGA;AACE,cAAY;AACZ,UAAQ;AACR,WAAS;AACX;AAGA,CAAC;AACC,WAAS;AACT,kBAAgB;AAClB;",
+  "names": []
+}

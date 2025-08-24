@@ -1,0 +1,80 @@
+<div class="world-map-container">
+  <div class="header">
+    <h1 class="title">🗺️ Mapa dos Mundos</h1>
+    <p class="subtitle">Escolha sua próxima aventura</p>
+  </div>
+
+  <div class="worlds-grid">
+    <div 
+      *ngFor="let world of worlds; let i = index"
+      class="world-card"
+      [class.locked]="!world.isUnlocked"
+      [class.selected]="selectedWorldId === world.id"
+      [style.animation-delay.ms]="i * 100"
+      (click)="selectWorld(world)">
+      
+      <!-- Lock overlay for locked worlds -->
+      <div *ngIf="!world.isUnlocked" class="lock-overlay">
+        <div class="lock-icon">🔒</div>
+        <span class="lock-text">Bloqueado</span>
+      </div>
+
+      <!-- World content -->
+      <div class="world-content">
+        <div class="world-header">
+          <div 
+            class="world-icon" 
+            [style.background-color]="world.color">
+            {{ world.icon }}
+          </div>
+          <div class="world-info">
+            <h3 class="world-name">{{ world.name }}</h3>
+            <p class="world-description">{{ world.description }}</p>
+          </div>
+        </div>
+
+        <!-- Progress section -->
+        <div *ngIf="world.isUnlocked" class="progress-section">
+          <div class="progress-info">
+            <span class="progress-text">{{ world.completedQuests }}/{{ world.totalQuests }} missões</span>
+            <span class="progress-percentage">{{ world.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill"
+              [style.width.%]="world.progress"
+              [style.background-color]="getProgressColor(world.progress)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats for unlocked worlds -->
+        <div *ngIf="world.isUnlocked" class="world-stats">
+          <div class="stat">
+            <span class="stat-icon">⚔️</span>
+            <span class="stat-value">{{ world.totalQuests }}</span>
+            <span class="stat-label">Missões</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-value">{{ world.completedQuests }}</span>
+            <span class="stat-label">Completas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon">📈</span>
+            <span class="stat-value">{{ world.progress }}%</span>
+            <span class="stat-label">Progresso</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selection indicator -->
+      <div *ngIf="selectedWorldId === world.id" class="selection-ring"></div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions">
+    <p>💡 Clique em um mundo para começar suas missões!</p>
+  </div>
+</div>

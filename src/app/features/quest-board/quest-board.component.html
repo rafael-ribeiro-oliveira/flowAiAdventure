@@ -1,0 +1,310 @@
+<div class="quest-board-container">
+  <!-- Header Section -->
+  <div class="quest-board-header">
+    <h1 class="quest-board-title">🏛️ Quest Board</h1>
+    <p class="quest-board-subtitle">Descubra aventuras épicas e embarque em jornadas inesquecíveis</p>
+    
+    <div class="quest-board-actions">
+      <a routerLink="/nova-quest" class="btn-new-quest">
+        ➕ Nova Quest
+      </a>
+      <button class="btn-new-quest" (click)="refreshQuests()">
+        🔄 Atualizar
+      </button>
+      <button class="btn-new-quest" (click)="toggleFilters()">
+        🔍 {{ showFilters ? 'Ocultar' : 'Filtros' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Quest Statistics -->
+  <div class="quest-stats">
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-number">{{ totalQuests }}</div>
+      <div class="stat-label">Total de Quests</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-number">{{ completedQuests }}</div>
+      <div class="stat-label">Completadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔄</div>
+      <div class="stat-number">{{ activeQuests }}</div>
+      <div class="stat-label">Ativas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-number">{{ availableQuests }}</div>
+      <div class="stat-label">Disponíveis</div>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="quest-filters" *ngIf="showFilters">
+    <h3 class="filters-title">
+      🎯 Filtros de Busca
+    </h3>
+    
+    <form [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label class="filter-label">Buscar por nome</label>
+          <input 
+            type="text" 
+            class="filter-input" 
+            formControlName="search"
+            placeholder="Digite o nome da quest...">
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Tipo</label>
+          <select class="filter-select" formControlName="type">
+            <option value="">Todos os tipos</option>
+            <option value="main">👑 Principal</option>
+            <option value="side">⭐ Secundária</option>
+            <option value="daily">📅 Diária</option>
+            <option value="event">🎉 Evento</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Categoria</label>
+          <select class="filter-select" formControlName="category">
+            <option value="">Todas as categorias</option>
+            <option value="combat">⚔️ Combate</option>
+            <option value="exploration">🗺️ Exploração</option>
+            <option value="collection">📦 Coleta</option>
+            <option value="social">👥 Social</option>
+            <option value="puzzle">🧩 Quebra-cabeça</option>
+            <option value="crafting">🔨 Criação</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Dificuldade</label>
+          <select class="filter-select" formControlName="difficulty">
+            <option value="">Todas as dificuldades</option>
+            <option value="easy">🟢 Fácil</option>
+            <option value="medium">🟡 Médio</option>
+            <option value="hard">🔴 Difícil</option>
+            <option value="expert">⚫ Expert</option>
+            <option value="legendary">🏆 Lendário</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Prioridade</label>
+          <select class="filter-select" formControlName="priority">
+            <option value="">Todas as prioridades</option>
+            <option value="low">🔽 Baixa</option>
+            <option value="medium">➡️ Média</option>
+            <option value="high">🔼 Alta</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Status</label>
+          <select class="filter-select" formControlName="status">
+            <option value="">Todos os status</option>
+            <option value="available">📋 Disponível</option>
+            <option value="active">🔄 Ativa</option>
+            <option value="completed">✅ Completada</option>
+            <option value="failed">❌ Falhada</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Localização</label>
+          <input 
+            type="text" 
+            class="filter-input" 
+            formControlName="location"
+            placeholder="Digite a localização...">
+        </div>
+      </div>
+      
+      <div class="filter-actions">
+        <button type="button" class="btn-clear-filters" (click)="clearFilters()">
+          🗑️ Limpar
+        </button>
+        <button type="submit" class="btn-apply-filters">
+          🔍 Aplicar Filtros
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Quest Grid -->
+  <div class="quest-grid" *ngIf="!isLoading && filteredQuests.length > 0">
+    <div class="quest-card" *ngFor="let quest of paginatedQuests; trackBy: trackByQuestId">
+      
+      <!-- Quest Card Header -->
+      <div class="quest-card-header">
+        <div class="quest-type-badge" [ngClass]="quest.type">
+          {{ getQuestTypeLabel(quest.type) }}
+        </div>
+        
+        <h3 class="quest-title">{{ quest.title }}</h3>
+        
+        <div class="quest-meta">
+          <div class="quest-difficulty" [ngClass]="quest.difficulty">
+            {{ getDifficultyIcon(quest.difficulty) }} {{ getDifficultyLabel(quest.difficulty) }}
+          </div>
+          <div class="quest-time" *ngIf="quest.estimatedTime">
+            ⏱️ {{ quest.estimatedTime }}min
+          </div>
+          <div class="quest-location" *ngIf="quest.location">
+            📍 {{ quest.location }}
+          </div>
+        </div>
+        
+        <div class="quest-npc" *ngIf="quest.npcGiver">
+          👤 {{ quest.npcGiver }}
+        </div>
+      </div>
+
+      <!-- Quest Card Body -->
+      <div class="quest-card-body">
+        <p class="quest-description">{{ quest.description }}</p>
+        
+        <!-- Objectives -->
+        <div class="quest-objectives" *ngIf="quest.objectives">
+          <h4>📋 Objetivos</h4>
+          <ul>
+            <li *ngFor="let objective of getObjectivesList(quest.objectives)">
+              {{ objective }}
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Rewards -->
+        <div class="quest-rewards" *ngIf="quest.rewards">
+          <h4>🏆 Recompensas</h4>
+          <ul>
+            <li *ngFor="let reward of getRewardsList(quest.rewards)">
+              {{ reward }}
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Tags -->
+        <div class="quest-tags" *ngIf="quest.tags">
+          <span class="quest-tag" *ngFor="let tag of getTagsList(quest.tags)">
+            {{ tag }}
+          </span>
+        </div>
+        
+        <!-- Quest Actions -->
+        <div class="quest-actions">
+          <div class="quest-priority" [ngClass]="quest.priority">
+            {{ getPriorityIcon(quest.priority) }} {{ getPriorityLabel(quest.priority) }}
+          </div>
+          
+          <div class="quest-action-buttons">
+            <button 
+              class="btn-quest-action btn-accept" 
+              *ngIf="quest.status === 'available'"
+              (click)="acceptQuest(quest)">
+              ✅ Aceitar
+            </button>
+            
+            <button 
+              class="btn-quest-action btn-details" 
+              (click)="viewQuestDetails(quest)">
+              👁️ Detalhes
+            </button>
+            
+            <button 
+              class="btn-quest-action btn-edit" 
+              *ngIf="canEditQuest(quest)"
+              (click)="editQuest(quest)">
+              ✏️ Editar
+            </button>
+            
+            <button 
+              class="btn-quest-action btn-delete" 
+              *ngIf="canDeleteQuest(quest)"
+              (click)="deleteQuest(quest)">
+              🗑️ Excluir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && filteredQuests.length === 0">
+    <div class="empty-state-icon">🗂️</div>
+    <h3 class="empty-state-title">Nenhuma Quest Encontrada</h3>
+    <p class="empty-state-text">
+      Não há quests disponíveis no momento ou nenhuma quest corresponde aos filtros aplicados.
+      <br>
+      Que tal criar uma nova aventura?
+    </p>
+    <a routerLink="/nova-quest" class="btn-new-quest">
+      ➕ Criar Nova Quest
+    </a>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="!isLoading && filteredQuests.length > itemsPerPage">
+    <button 
+      class="pagination-btn" 
+      [disabled]="currentPage === 1"
+      (click)="goToPage(currentPage - 1)">
+      ⬅️ Anterior
+    </button>
+    
+    <button 
+      class="pagination-btn" 
+      *ngFor="let page of getPageNumbers()" 
+      [class.active]="page === currentPage"
+      (click)="goToPage(page)">
+      {{ page }}
+    </button>
+    
+    <button 
+      class="pagination-btn" 
+      [disabled]="currentPage === totalPages"
+      (click)="goToPage(currentPage + 1)">
+      Próxima ➡️
+    </button>
+    
+    <div class="pagination-info">
+      Página {{ currentPage }} de {{ totalPages }} 
+      ({{ filteredQuests.length }} quest{{ filteredQuests.length !== 1 ? 's' : '' }})
+    </div>
+  </div>
+
+  <!-- Quest Detail Modal (if needed) -->
+  <div class="quest-modal" *ngIf="selectedQuest" (click)="closeQuestModal()">
+    <div class="quest-modal-content" (click)="$event.stopPropagation()">
+      <div class="quest-modal-header">
+        <h2>{{ selectedQuest.title }}</h2>
+        <button class="modal-close-btn" (click)="closeQuestModal()">✕</button>
+      </div>
+      <div class="quest-modal-body">
+        <!-- Detailed quest information will be displayed here -->
+        <p>{{ selectedQuest.description }}</p>
+        <!-- Add more detailed information as needed -->
+      </div>
+      <div class="quest-modal-actions">
+        <button class="btn-quest-action btn-accept" (click)="acceptQuestFromModal()">
+          ✅ Aceitar Quest
+        </button>
+        <button class="btn-quest-action btn-details" (click)="closeQuestModal()">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
